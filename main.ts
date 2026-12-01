@@ -7,9 +7,9 @@ const T=v=>typeof v=='string'?v:v==null?'':v&&v.e?Th(v):typeof v=='boolean'?v?'T
 const B=v=>typeof v=='boolean'?+v:v&&v.e?Th(v):v==null?0:typeof v=='number'?v&&1:{'TRUE':1,'FALSE':0}[v.toUpperCase()]??Th(V);
 const K=v=>({number:0,string:1,boolean:2})[typeof v];
 const Y=(a,b)=>{a??=[0,'',false][K(b)];b??=[0,'',false][K(a)];const x=K(a),y=K(b);if(x!=y)return x-y;if(x==1)a=a.toLowerCase(),b=b.toLowerCase();return(a>b)-(a<b);};
-const TK=/\s*(?:(\d+\.?\d*)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d*(?::\$?[A-Z]\$?[1-9]\d*)?)(?![\w.(])|([A-Za-z_]\w*)|([<>=][=>]?|[-+*/^&%(),]))/gy;
+const TK=/\s*(?:(\d+\.\d+|\d+)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d*(?::\$?[A-Z]\$?[1-9]\d*)?)(?![\w.(])|([A-Za-z_][A-Za-z0-9_.]*)|([<>=][=>]?|[-+*/^&%(),]))/gy;
 function P(s){
-const t=[...s.matchAll(TK)];let i=0;
+const t=[...s.matchAll(TK)];let i=0;if(t.length&&(t.at(-1).index+t.at(-1)[0].length)<s.trimEnd().length)Th(V);
 const o=v=>t[i]&&t[i][5]==v;
 const pr=()=>{
 const x=t[i++];
